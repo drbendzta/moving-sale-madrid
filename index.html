@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Sale — Madrid Centro, Mayo 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FFFFFF;
+            color: #1A1A1A;
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            padding: 20px 0 0;
+        }
+        .lang-btn {
+            padding: 8px 20px;
+            border: 1px solid #DDD;
+            background: #F5F5F5;
+            color: #888;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn:first-child { border-radius: 8px 0 0 8px; }
+        .lang-btn:last-child { border-radius: 0 8px 8px 0; }
+        .lang-btn.active {
+            background: #1A1A1A;
+            color: white;
+            border-color: #1A1A1A;
+        }
+
+        /* Header */
+        header {
+            padding: 28px 0 24px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+        header .subtitle {
+            font-size: 15px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 16px;
+        }
+
+        /* WhatsApp Banner */
+        .whatsapp-banner {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 20px 28px;
+            border-radius: 12px;
+            margin-bottom: 36px;
+            text-align: center;
+        }
+        .whatsapp-banner h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+        .whatsapp-banner p { font-size: 14px; opacity: 0.95; margin-bottom: 12px; }
+        .whatsapp-banner a {
+            display: inline-block;
+            background: white;
+            color: #128C7E;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform 0.15s;
+        }
+        .whatsapp-banner a:hover { transform: scale(1.03); }
+
+        /* Condition Badge */
+        .condition-notice {
+            background: #F8F5F0;
+            border: 1px solid #E8DDD0;
+            border-radius: 10px;
+            padding: 16px 24px;
+            text-align: center;
+            margin-bottom: 36px;
+            font-size: 14px;
+            color: #7A6A55;
+        }
+        .condition-notice strong { color: #5A4A35; }
+
+        /* Item Cards */
+        .item-card {
+            border: 1px solid #E5E5E5;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 28px;
+            transition: box-shadow 0.2s;
+        }
+        .item-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .item-name { font-size: 20px; font-weight: 600; }
+        .item-subtitle { font-size: 14px; color: #666; margin-top: 2px; }
+        .item-number { font-size: 13px; color: #999; font-weight: 400; }
+
+        /* Pricing Block */
+        .price-block { text-align: right; min-width: 140px; }
+        .original-price { font-size: 14px; color: #999; text-decoration: line-through; }
+        .asking-price { font-size: 26px; font-weight: 700; color: #E8A100; }
+        .savings-tag {
+            display: inline-block;
+            background: #E8F5E9;
+            color: #2E7D32;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        /* Description */
+        .item-description { font-size: 14px; color: #555; margin-bottom: 16px; line-height: 1.7; }
+
+        /* Photos */
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .photo-box { border-radius: 8px; overflow: hidden; background: #F5F5F5; position: relative; }
+        .photo-box img { width: 100%; height: 280px; object-fit: contain; display: block; background: #F5F5F5; }
+        .photo-label {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(0,0,0,0.55); color: white;
+            font-size: 11px; padding: 4px 10px; text-align: center;
+        }
+        .photo-placeholder {
+            display: flex; align-items: center; justify-content: center;
+            height: 280px; font-size: 13px; color: #AAA;
+            text-align: center; padding: 16px; background: #FAFAFA;
+        }
+
+        /* Tags */
+        .item-details { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+        .detail-tag { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+        .store-tag { background: #F0F0F0; color: #555; }
+        .condition-tag { background: #E8F5E9; color: #2E7D32; }
+        .specs-tag { background: #FFF8E1; color: #8D6E00; }
+
+        /* Contact Button */
+        .contact-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #25D366; color: white;
+            padding: 10px 20px; border-radius: 8px;
+            text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: background 0.2s;
+        }
+        .contact-btn:hover { background: #128C7E; }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #E5E5E5;
+            padding: 32px 0; margin-top: 48px;
+            text-align: center; font-size: 13px; color: #999;
+        }
+
+        @media (max-width: 600px) {
+            .item-header { flex-direction: column; }
+            .price-block { text-align: left; }
+            .photos { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Language Toggle -->
+        <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLang('es')">Espa&ntilde;ol</button>
+            <button class="lang-btn" onclick="setLang('en')">English</button>
+        </div>
+
+        <header>
+            <h1 class="i18n" data-es="Mudanza Madrid Centro" data-en="Moving Sale — Madrid Centro">Mudanza Madrid Centro</h1>
+            <p class="subtitle i18n" data-es="Todos los art&iacute;culos comprados nuevos entre oct&ndash;dic 2025, todo en perfecto estado &laquo;como nuevo&raquo;. Debe irse antes del 29 de mayo." data-en="All items purchased new Oct&ndash;Dec 2025, everything in perfect &ldquo;like new&rdquo; condition. Must go before May 29.">Todos los art&iacute;culos comprados nuevos entre oct&ndash;dic 2025, todo en perfecto estado &laquo;como nuevo&raquo;. Debe irse antes del 29 de mayo.</p>
+        </header>
+
+        <!-- WhatsApp Banner -->
+        <div class="whatsapp-banner">
+            <h2 class="i18n" data-es="Abiertos a ofertas por lotes" data-en="Open to bundle deals">Abiertos a ofertas por lotes</h2>
+            <p class="i18n" data-es="Compra varios art&iacute;culos y negociamos un descuento. &iexcl;Cont&aacute;ctanos!" data-en="Buy multiple items and we'll work out a discount. Get in touch!">Compra varios art&iacute;culos y negociamos un descuento. &iexcl;Cont&aacute;ctanos!</p>
+            <a href="https://wa.me/4747295778">WhatsApp: +47 472 95 778</a>
+        </div>
+
+        <!-- Condition Notice -->
+        <div class="condition-notice">
+            <strong class="i18n" data-es="Todo tiene menos de 6 meses." data-en="Everything is less than 6 months old.">Todo tiene menos de 6 meses.</strong><br>
+            <span class="i18n" data-es="Comprado nuevo entre octubre y diciembre 2025. Estado impecable, como nuevo." data-en="Purchased new between October&ndash;December 2025. Pristine, like-new condition.">Comprado nuevo entre octubre y diciembre 2025. Estado impecable, como nuevo.</span>
+        </div>
+
+        <!-- ITEM 1 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Estanter&iacute;a Alta" data-en="Tall Bookshelf">Estanter&iacute;a Alta</span> <span class="item-number">#1</span></div>
+                    <div class="item-subtitle i18n" data-es="Madera oscura, dise&ntilde;o abierto, estilo industrial" data-en="Dark wood, open design, industrial style">Madera oscura, dise&ntilde;o abierto, estilo industrial</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">399 &euro;</div>
+                    <div class="asking-price">299 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 100 &euro; (25%)" data-en="Save 100 &euro; (25%)">Ahorra 100 &euro; (25%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Estanter&iacute;a alta de madera maciza de mango con tinte oscuro y silueta industrial abierta. Varias baldas para libros y objetos decorativos, con estructura de hierro resistente. La veta natural de la madera le da car&aacute;cter &uacute;nico. Zara Home REF. 6153/077." data-en="Tall freestanding bookshelf in dark-stained solid mango wood with an open industrial-style silhouette. Multiple shelves for books and decorative objects, with a sturdy iron frame. Natural wood grain variation gives each piece unique character. Zara Home REF. 6153/077.">Estanter&iacute;a alta de madera maciza de mango con tinte oscuro y silueta industrial abierta. Varias baldas para libros y objetos decorativos, con estructura de hierro resistente. La veta natural de la madera le da car&aacute;cter &uacute;nico. Zara Home REF. 6153/077.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0202.jpg" alt="Estanter&iacute;a Alta"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+                <div class="photo-box"><img src="web/DSCF0204.jpg" alt="Estanter&iacute;a Alta lateral"><div class="photo-label i18n" data-es="En casa &mdash; lateral" data-en="At home &mdash; side view">En casa &mdash; lateral</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">~80 &times; 35 &times; 180 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20la%20Estanter%C3%ADa%20Alta%20%28%231%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 2: Large Ceramic Lamp -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="L&aacute;mpara Mesa Cer&aacute;mica Envejecida Grande" data-en="Large Aged Ceramic Table Lamp">L&aacute;mpara Mesa Cer&aacute;mica Envejecida Grande</span> <span class="item-number">#2</span></div>
+                    <div class="item-subtitle i18n" data-es="Base cer&aacute;mica artesanal, pantalla de lino" data-en="Artisan ceramic base, linen shade">Base cer&aacute;mica artesanal, pantalla de lino</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">149 &euro;</div>
+                    <div class="asking-price">89 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 60 &euro; (40%)" data-en="Save 60 &euro; (40%)">Ahorra 60 &euro; (40%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="L&aacute;mpara de mesa grande con base de cer&aacute;mica envejecida en acabado artesanal texturizado. Rematada con pantalla de lino natural que difunde una luz ambiental c&aacute;lida. Ideal como l&aacute;mpara de sal&oacute;n o mesita de noche. Zara Home REF. 6387/047." data-en="Large statement table lamp with an aged ceramic base in a textured, artisan-style finish. Topped with a natural linen drum shade that diffuses warm ambient light. Ideal as a living room or bedside accent. Zara Home REF. 6387/047.">L&aacute;mpara de mesa grande con base de cer&aacute;mica envejecida en acabado artesanal texturizado. Rematada con pantalla de lino natural que difunde una luz ambiental c&aacute;lida. Ideal como l&aacute;mpara de sal&oacute;n o mesita de noche. Zara Home REF. 6387/047.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0213.jpg" alt="L&aacute;mpara cer&aacute;mica en casa"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+                <div class="photo-box"><img src="web/images/Large Aged Ceramic Table Lamp.webp" alt="Foto oficial Zara Home"><div class="photo-label i18n" data-es="Foto oficial Zara Home" data-en="Official Zara Home photo">Foto oficial Zara Home</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">&Oslash;35 &times; 58 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20la%20L%C3%A1mpara%20Cer%C3%A1mica%20%28%232%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 2b: Metal Stand / Side Table -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Soporte Met&aacute;lico / Mesa Auxiliar" data-en="Metal Stand / Side Table">Soporte Met&aacute;lico / Mesa Auxiliar</span> <span class="item-number">#2b</span></div>
+                    <div class="item-subtitle i18n" data-es="Metal negro, soporte para l&aacute;mpara o mesa auxiliar" data-en="Black metal, lamp stand or side table">Metal negro, soporte para l&aacute;mpara o mesa auxiliar</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">100 &euro;</div>
+                    <div class="asking-price">49 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 51 &euro; (51%)" data-en="Save 51 &euro; (51%)">Ahorra 51 &euro; (51%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Mesa auxiliar / soporte met&aacute;lico minimalista de Zara Home. Acabado negro elegante, perfecto como soporte para la l&aacute;mpara (#2) o como mesa auxiliar independiente. Estructura ligera pero resistente." data-en="Minimalist metal side table / stand from Zara Home. Elegant black finish, perfect as a lamp stand for the ceramic lamp (#2) or as a standalone side table. Lightweight yet sturdy construction.">Mesa auxiliar / soporte met&aacute;lico minimalista de Zara Home. Acabado negro elegante, perfecto como soporte para la l&aacute;mpara (#2) o como mesa auxiliar independiente. Estructura ligera pero resistente.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0213.jpg" alt="Soporte met&aacute;lico en casa"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20el%20Soporte%20Met%C3%A1lico%20%28%232b%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name">Samsung Odyssey OLED G8 34&quot; <span class="item-number">#3</span></div>
+                    <div class="item-subtitle i18n" data-es="Ultrawide curvo OLED, 175Hz, WQHD" data-en="Curved ultrawide OLED, 175Hz, WQHD">Ultrawide curvo OLED, 175Hz, WQHD</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">900 &euro;</div>
+                    <div class="asking-price">595 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 305 &euro; (34%)" data-en="Save 305 &euro; (34%)">Ahorra 305 &euro; (34%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Monitor OLED curvo ultrawide de 34 pulgadas con resoluci&oacute;n WQHD (3440 &times; 1440) y 175 Hz. Negros perfectos, contraste infinito y 0.03 ms de respuesta. AMD FreeSync Premium Pro, VESA DisplayHDR True Black 400, USB-C con 65W Power Delivery y Smart TV integrado (Tizen)." data-en="34-inch curved ultrawide OLED monitor with WQHD (3440 &times; 1440) resolution and 175 Hz refresh rate. Perfect blacks, infinite contrast, and 0.03 ms response time. AMD FreeSync Premium Pro, VESA DisplayHDR True Black 400, USB-C with 65W Power Delivery, and built-in Smart TV (Tizen).">Monitor OLED curvo ultrawide de 34 pulgadas con resoluci&oacute;n WQHD (3440 &times; 1440) y 175 Hz. Negros perfectos, contraste infinito y 0.03 ms de respuesta. AMD FreeSync Premium Pro, VESA DisplayHDR True Black 400, USB-C con 65W Power Delivery y Smart TV integrado (Tizen).</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0232.jpg" alt="Samsung monitor en casa"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+                <div class="photo-box"><img src="web/images/Samsung Odyssey OLED G8 Image.webp" alt="Samsung Odyssey OLED G8 oficial"><div class="photo-label i18n" data-es="Foto oficial Samsung" data-en="Official Samsung photo">Foto oficial Samsung</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">MediaMarkt / Samsung</span>
+                <span class="detail-tag specs-tag">81.4 &times; 30.6 &times; 42 cm &bull; 1800R</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20el%20Monitor%20Samsung%20OLED%20%28%233%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name">Dell UltraSharp U2725QE 27&quot; <span class="item-number">#4</span></div>
+                    <div class="item-subtitle i18n" data-es="4K IPS Black, USB-C hub, calibrado de f&aacute;brica" data-en="4K IPS Black, USB-C hub, factory calibrated">4K IPS Black, USB-C hub, calibrado de f&aacute;brica</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">656 &euro;</div>
+                    <div class="asking-price">490 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 166 &euro; (25%)" data-en="Save 166 &euro; (25%)">Ahorra 166 &euro; (25%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Monitor profesional IPS Black de 27 pulgadas con 4K UHD (3840 &times; 2160) y precisi&oacute;n de color excepcional (98% DCI-P3). USB-C con 90W Power Delivery, daisy-chain, KVM switch, RJ45 Ethernet y calibraci&oacute;n de f&aacute;brica (Delta E &lt; 2). Perfecto para profesionales creativos." data-en="Professional-grade 27-inch IPS Black panel delivering 4K UHD (3840 &times; 2160) with exceptional colour accuracy (98% DCI-P3). USB-C with 90W Power Delivery, daisy-chain support, KVM switch, RJ45 Ethernet, and factory calibration (Delta E &lt; 2). Perfect for creative professionals.">Monitor profesional IPS Black de 27 pulgadas con 4K UHD (3840 &times; 2160) y precisi&oacute;n de color excepcional (98% DCI-P3). USB-C con 90W Power Delivery, daisy-chain, KVM switch, RJ45 Ethernet y calibraci&oacute;n de f&aacute;brica (Delta E &lt; 2). Perfecto para profesionales creativos.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0235.jpg" alt="Dell monitor en casa"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+                <div class="photo-box"><img src="web/images/Dell UltraSharp U2725QE 4K 120Hz.webp" alt="Dell UltraSharp oficial"><div class="photo-label i18n" data-es="Foto oficial Dell" data-en="Official Dell photo">Foto oficial Dell</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">MediaMarkt / Dell</span>
+                <span class="detail-tag specs-tag">61.1 &times; 18.5 &times; 40 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20el%20Monitor%20Dell%20%28%234%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 5 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="L&aacute;mparas de Mesa Peque&ntilde;as &times;2" data-en="Small Table Lamps &times;2">L&aacute;mparas de Mesa Peque&ntilde;as &times;2</span> <span class="item-number">#5</span></div>
+                    <div class="item-subtitle i18n" data-es="Pantalla de tela, estilo mesita de noche" data-en="Fabric shade, bedside style">Pantalla de tela, estilo mesita de noche</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price i18n" data-es="40 &euro; c/u" data-en="40 &euro; each">40 &euro; c/u</div>
+                    <div class="asking-price">20 &euro; <span style="font-size:13px;font-weight:400;" class="i18n" data-es="c/u &bull; 35&euro; las dos" data-en="each &bull; &euro;35 for both">c/u &bull; 35&euro; las dos</span></div>
+                    <div class="savings-tag i18n" data-es="Ahorra 50% por unidad" data-en="Save 50% per unit">Ahorra 50% por unidad</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Pareja de l&aacute;mparas de mesa peque&ntilde;as con base compacta y pantalla cl&aacute;sica de tela. Proporcionan una luz suave y difusa, ideales para mesitas de noche. Funcionan perfectamente como set a juego." data-en="Pair of petite table lamps with a compact base and classic fabric drum shade. They provide soft, diffused bedside lighting and work beautifully as a matching set for symmetrical styling on nightstands.">Pareja de l&aacute;mparas de mesa peque&ntilde;as con base compacta y pantalla cl&aacute;sica de tela. Proporcionan una luz suave y difusa, ideales para mesitas de noche. Funcionan perfectamente como set a juego.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0243.jpg" alt="L&aacute;mparas peque&ntilde;as en casa"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">&Oslash;18 &times; 32 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesan%20las%20L%C3%A1mparas%20Peque%C3%B1as%20%28%235%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 6 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Espejo con Marco de Madera" data-en="Mirror with Wooden Frame">Espejo con Marco de Madera</span> <span class="item-number">#6</span></div>
+                    <div class="item-subtitle i18n" data-es="Madera maciza, de pie/apoyado" data-en="Solid wood frame, standing/leaning">Madera maciza, de pie/apoyado</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">129 &euro;</div>
+                    <div class="asking-price">59 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 70 &euro; (54%)" data-en="Save 70 &euro; (54%)">Ahorra 70 &euro; (54%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Espejo de pie con marco de madera maciza de mango en acabado natural c&aacute;lido. Se apoya contra la pared para un look moderno y relajado. La veta natural de la madera a&ntilde;ade car&aacute;cter y calidez a cualquier habitaci&oacute;n." data-en="Beautiful standing mirror with a solid mango wood frame in a warm natural finish. Leans against the wall for a relaxed, modern look. The natural wood grain adds character and warmth to any room.">Espejo de pie con marco de madera maciza de mango en acabado natural c&aacute;lido. Se apoya contra la pared para un look moderno y relajado. La veta natural de la madera a&ntilde;ade car&aacute;cter y calidez a cualquier habitaci&oacute;n.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0248.jpg" alt="Espejo"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+                <div class="photo-box"><img src="web/DSCF0256.jpg" alt="Espejo en contexto"><div class="photo-label i18n" data-es="En contexto con la estanter&iacute;a" data-en="In context with the shelf unit">En contexto con la estanter&iacute;a</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">~55 &times; 170 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20el%20Espejo%20%28%236%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 7 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Estanter&iacute;a Grande" data-en="Large Shelf Unit">Estanter&iacute;a Grande</span> <span class="item-number">#7</span></div>
+                    <div class="item-subtitle i18n" data-es="Ancha, 3 baldas, madera r&uacute;stica" data-en="Wide, 3-shelf, rustic wood">Ancha, 3 baldas, madera r&uacute;stica</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">399 &euro;</div>
+                    <div class="asking-price">299 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 100 &euro; (25%)" data-en="Save 100 &euro; (25%)">Ahorra 100 &euro; (25%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Estanter&iacute;a baja y ancha con tres baldas generosas en madera maciza con acabado natural c&aacute;lido. Ideal como aparador, mueble de TV o estanter&iacute;a decorativa. Combina perfectamente con el espejo (#6) que va colocado encima." data-en="Wide, low-profile shelving unit with three generous shelves in solid wood with a warm natural finish. Ideal as a sideboard, media console, or display shelf. Pairs beautifully with the mirror (#6) which sits on top.">Estanter&iacute;a baja y ancha con tres baldas generosas en madera maciza con acabado natural c&aacute;lido. Ideal como aparador, mueble de TV o estanter&iacute;a decorativa. Combina perfectamente con el espejo (#6) que va colocado encima.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0259.jpg" alt="Estanter&iacute;a grande completa"><div class="photo-label i18n" data-es="En casa &mdash; vista completa" data-en="At home &mdash; full view">En casa &mdash; vista completa</div></div>
+                <div class="photo-box"><img src="web/DSCF0256.jpg" alt="Estanter&iacute;a grande con espejo"><div class="photo-label i18n" data-es="Con espejo y decoraci&oacute;n" data-en="With mirror and decor">Con espejo y decoraci&oacute;n</div></div>
+                <div class="photo-box"><img src="web/DSCF0254.jpg" alt="Estanter&iacute;a grande detalle"><div class="photo-label i18n" data-es="Detalle superior" data-en="Top detail">Detalle superior</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20la%20Estanter%C3%ADa%20Grande%20%28%237%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 8 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Mesas de Centro Nido &times;2" data-en="Nesting Coffee Tables &times;2">Mesas de Centro Nido &times;2</span> <span class="item-number">#8</span></div>
+                    <div class="item-subtitle i18n" data-es="Ovaladas, estilo mid-century, set de 2" data-en="Oval, mid-century style, set of 2">Ovaladas, estilo mid-century, set de 2</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">179 &euro;</div>
+                    <div class="asking-price">79 &euro; <span style="font-size:13px;font-weight:400;">(set)</span></div>
+                    <div class="savings-tag i18n" data-es="Ahorra 100 &euro; (56%)" data-en="Save 100 &euro; (56%)">Ahorra 100 &euro; (56%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Set de dos mesitas nido ovaladas con patas inclinadas de estilo mid-century. Fabricadas en madera maciza con acabado tono nogal, se encajan una dentro de la otra para ahorrar espacio. Veta de madera c&aacute;lida y patas torneadas." data-en="Set of two oval nesting side tables with splayed legs in a mid-century modern style. Crafted from solid wood with a walnut-toned finish, they tuck together when not in use to save space. Beautifully warm wood grain and tapered legs.">Set de dos mesitas nido ovaladas con patas inclinadas de estilo mid-century. Fabricadas en madera maciza con acabado tono nogal, se encajan una dentro de la otra para ahorrar espacio. Veta de madera c&aacute;lida y patas torneadas.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0266.jpg" alt="Mesas nido"><div class="photo-label i18n" data-es="En casa &mdash; en el sal&oacute;n" data-en="At home &mdash; in the living room">En casa &mdash; en el sal&oacute;n</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">~60 &times; 40 &times; 50 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesan%20las%20Mesas%20Nido%20%28%238%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 9 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Burro Metal con Base" data-en="Metal Clothes Rail">Burro Metal con Base</span> <span class="item-number">#9</span></div>
+                    <div class="item-subtitle i18n" data-es="Negro, independiente, estilo industrial" data-en="Black, freestanding, industrial style">Negro, independiente, estilo industrial</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">99,99 &euro;</div>
+                    <div class="asking-price">49 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 51 &euro; (51%)" data-en="Save 51 &euro; (51%)">Ahorra 51 &euro; (51%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Burro de ropa minimalista de metal con base s&oacute;lida lastrada, dise&ntilde;ado para colgar prendas en dormitorios o vestidores. Acabado negro de hierro con est&eacute;tica industrial contempor&aacute;nea. Independiente, sin necesidad de fijaci&oacute;n a la pared. Zara Home REF. 8100/077." data-en="Minimalist metal clothes rail with a solid weighted base, designed for hanging garments in bedrooms or dressing areas. Clean black iron finish provides a contemporary industrial aesthetic. Freestanding, no wall mounting needed. Zara Home REF. 8100/077.">Burro de ropa minimalista de metal con base s&oacute;lida lastrada, dise&ntilde;ado para colgar prendas en dormitorios o vestidores. Acabado negro de hierro con est&eacute;tica industrial contempor&aacute;nea. Independiente, sin necesidad de fijaci&oacute;n a la pared. Zara Home REF. 8100/077.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0277.jpg" alt="Burro metal en casa"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+                <div class="photo-box"><img src="web/images/Image from Email.jpg" alt="Burro Metal Zara Home oficial"><div class="photo-label i18n" data-es="Foto oficial Zara Home" data-en="Official Zara Home photo">Foto oficial Zara Home</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">172 &times; 59 &times; 47 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20el%20Burro%20Metal%20%28%239%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 10 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name">Xiaomi Robot Vacuum X20+ <span class="item-number">#10</span></div>
+                    <div class="item-subtitle i18n" data-es="Estaci&oacute;n de autovaciado, 6000Pa, fregado" data-en="Self-emptying station, 6000Pa suction, mopping">Estaci&oacute;n de autovaciado, 6000Pa, fregado</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">350 &euro;</div>
+                    <div class="asking-price">195 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 155 &euro; (44%)" data-en="Save 155 &euro; (44%)">Ahorra 155 &euro; (44%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Robot aspirador y fregasuelos avanzado con estaci&oacute;n de autovaciado y almohadillas de fregado autolimpiables. Navegaci&oacute;n l&aacute;ser LDS con evitaci&oacute;n de obst&aacute;culos 3D, 6000 Pa de succi&oacute;n y hasta 180 min de autonom&iacute;a. La estaci&oacute;n vac&iacute;a el polvo autom&aacute;ticamente (hasta 75 d&iacute;as). Control por app con mapeo de habitaciones." data-en="Advanced robot vacuum and mop with auto-empty station and self-washing mop pads. LDS laser navigation with 3D obstacle avoidance, 6000 Pa suction, and up to 180 min runtime. The station auto-empties dust (up to 75 days) and self-cleans/dries the mop. Full app control with room mapping.">Robot aspirador y fregasuelos avanzado con estaci&oacute;n de autovaciado y almohadillas de fregado autolimpiables. Navegaci&oacute;n l&aacute;ser LDS con evitaci&oacute;n de obst&aacute;culos 3D, 6000 Pa de succi&oacute;n y hasta 180 min de autonom&iacute;a. La estaci&oacute;n vac&iacute;a el polvo autom&aacute;ticamente (hasta 75 d&iacute;as). Control por app con mapeo de habitaciones.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0281.jpg" alt="Xiaomi vacuum en casa"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+                <div class="photo-box"><img src="web/images/Xiaomi Robot Vacuum X20+.jpg" alt="Xiaomi X20+ oficial"><div class="photo-label i18n" data-es="Foto oficial Xiaomi" data-en="Official Xiaomi photo">Foto oficial Xiaomi</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">MediaMarkt / Xiaomi</span>
+                <span class="detail-tag specs-tag">&Oslash;35 &times; 9.7 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20el%20Xiaomi%20Vacuum%20%28%2310%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 11 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="C&oacute;moda HEMNES 6 Cajones" data-en="HEMNES 6-Drawer Chest">C&oacute;moda HEMNES 6 Cajones</span> <span class="item-number">#11</span></div>
+                    <div class="item-subtitle i18n" data-es="IKEA, tinte blanco, pino macizo" data-en="IKEA, white stain, solid pine">IKEA, tinte blanco, pino macizo</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">279 &euro;</div>
+                    <div class="asking-price">150 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 129 &euro; (46%)" data-en="Save 129 &euro; (46%)">Ahorra 129 &euro; (46%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="C&oacute;moda cl&aacute;sica HEMNES de 6 cajones en tinte blanco con estructura de pino macizo y detalles tradicionales. Cajones con gu&iacute;as suaves y amplio almacenamiento. Dise&ntilde;o escandinavo atemporal con la veta de la madera visible a trav&eacute;s del tinte blanco." data-en="Classic HEMNES 6-drawer chest in white stain with solid pine construction and traditional detailing. Smooth-running drawers with generous storage. Timeless Scandinavian design. Natural wood grain visible through the white stain.">C&oacute;moda cl&aacute;sica HEMNES de 6 cajones en tinte blanco con estructura de pino macizo y detalles tradicionales. Cajones con gu&iacute;as suaves y amplio almacenamiento. Dise&ntilde;o escandinavo atemporal con la veta de la madera visible a trav&eacute;s del tinte blanco.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0286.jpg" alt="HEMNES frontal"><div class="photo-label i18n" data-es="En casa &mdash; frontal" data-en="At home &mdash; front view">En casa &mdash; frontal</div></div>
+                <div class="photo-box"><img src="web/DSCF0289.jpg" alt="HEMNES lateral"><div class="photo-label i18n" data-es="En casa &mdash; lateral" data-en="At home &mdash; side view">En casa &mdash; lateral</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">IKEA</span>
+                <span class="detail-tag specs-tag">108 &times; 50 &times; 131 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20la%20C%C3%B3moda%20HEMNES%20%28%2311%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 12 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Gal&aacute;n de Noche / Perchero de Madera" data-en="Wooden Valet Stand / Clothing Rack">Gal&aacute;n de Noche / Perchero de Madera</span> <span class="item-number">#12</span></div>
+                    <div class="item-subtitle i18n" data-es="Madera de acacia maciza" data-en="Solid acacia wood">Madera de acacia maciza</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price i18n" data-es="150 &euro; pagado" data-en="150 &euro; paid">150 &euro; pagado</div>
+                    <div class="asking-price">79 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 71 &euro; (47%)" data-en="Save 71 &euro; (47%)">Ahorra 71 &euro; (47%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Gal&aacute;n de noche de madera maciza de acacia con acabado natural aceitado. Barra superior para colgar chaquetas y camisas, con base estable en forma de A. Perfecto para dormitorios y vestidores." data-en="Freestanding wooden valet stand in solid acacia wood with a beautiful natural oiled finish. Top hanging rail for jackets and shirts, with a stable A-frame base. Perfect for bedrooms and dressing areas.">Gal&aacute;n de noche de madera maciza de acacia con acabado natural aceitado. Barra superior para colgar chaquetas y camisas, con base estable en forma de A. Perfecto para dormitorios y vestidores.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0295.jpg" alt="Gal&aacute;n de noche con ropa"><div class="photo-label i18n" data-es="En casa &mdash; con ropa" data-en="At home &mdash; with clothes">En casa &mdash; con ropa</div></div>
+                <div class="photo-box"><img src="web/DSCF0291.jpg" alt="Gal&aacute;n de noche vista 2"><div class="photo-label i18n" data-es="En casa &mdash; vista 2" data-en="At home &mdash; view 2">En casa &mdash; vista 2</div></div>
+                <div class="photo-box"><img src="web/DSCF0292.jpg" alt="Gal&aacute;n de noche detalle"><div class="photo-label i18n" data-es="Detalle" data-en="Detail">Detalle</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">~45 &times; 34 &times; 120 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20el%20Gal%C3%A1n%20de%20Noche%20%28%2312%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 13 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Escalera Toallero" data-en="Towel Ladder">Escalera Toallero</span> <span class="item-number">#13</span></div>
+                    <div class="item-subtitle i18n" data-es="Madera de acacia, 170 cm" data-en="Acacia wood, 170 cm">Madera de acacia, 170 cm</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">70 &euro;</div>
+                    <div class="asking-price">39 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 31 &euro; (44%)" data-en="Save 31 &euro; (44%)">Ahorra 31 &euro; (44%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Toallero decorativo estilo escalera en madera maciza de acacia con acabado natural aceitado. Se apoya contra la pared, perfil delgado ideal para ba&ntilde;os o dormitorios. Madera de acacia resistente al agua. 4&ndash;5 pelda&ntilde;os para toallas, bufandas o mantas." data-en="Decorative ladder-style towel rack in solid acacia wood with a natural oiled finish. Leans against the wall with a slim profile, perfect for bathrooms or bedrooms. Water-resistant acacia wood. 4&ndash;5 rungs for towels, scarves, or throws.">Toallero decorativo estilo escalera en madera maciza de acacia con acabado natural aceitado. Se apoya contra la pared, perfil delgado ideal para ba&ntilde;os o dormitorios. Madera de acacia resistente al agua. 4&ndash;5 pelda&ntilde;os para toallas, bufandas o mantas.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0301.jpg" alt="Escalera toallero"><div class="photo-label i18n" data-es="En casa" data-en="At home">En casa</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">~45 &times; 4 &times; 170 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20la%20Escalera%20Toallero%20%28%2313%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <!-- ITEM 14 -->
+        <div class="item-card">
+            <div class="item-header">
+                <div>
+                    <div class="item-name"><span class="i18n" data-es="Mueble Almacenaje Madera" data-en="Wooden Storage Unit">Mueble Almacenaje Madera</span> <span class="item-number">#14</span></div>
+                    <div class="item-subtitle i18n" data-es="Con ruedas, 4 compartimentos" data-en="On wheels, 4 compartments">Con ruedas, 4 compartimentos</div>
+                </div>
+                <div class="price-block">
+                    <div class="original-price">89,99 &euro;</div>
+                    <div class="asking-price">39 &euro;</div>
+                    <div class="savings-tag i18n" data-es="Ahorra 51 &euro; (57%)" data-en="Save 51 &euro; (57%)">Ahorra 51 &euro; (57%)</div>
+                </div>
+            </div>
+            <p class="item-description i18n" data-es="Mueble de almacenaje compacto de madera sobre ruedas, ideal para ba&ntilde;os, cocinas o espacios auxiliares. Estantes abiertos de varios niveles y compartimento superior con tapa. F&aacute;cil de mover gracias a las ruedas con freno. Zara Home REF. 9574/077." data-en="Compact wooden storage unit on caster wheels, ideal for bathrooms, kitchens, or utility spaces. Multi-tier open shelves and a top compartment with lid. Easy to reposition thanks to lockable rolling base. Zara Home REF. 9574/077.">Mueble de almacenaje compacto de madera sobre ruedas, ideal para ba&ntilde;os, cocinas o espacios auxiliares. Estantes abiertos de varios niveles y compartimento superior con tapa. F&aacute;cil de mover gracias a las ruedas con freno. Zara Home REF. 9574/077.</p>
+            <div class="photos">
+                <div class="photo-box"><img src="web/DSCF0303.jpg" alt="Mueble almacenaje frontal"><div class="photo-label i18n" data-es="En casa &mdash; frontal" data-en="At home &mdash; front view">En casa &mdash; frontal</div></div>
+                <div class="photo-box"><img src="web/DSCF0306.jpg" alt="Mueble almacenaje detalle"><div class="photo-label i18n" data-es="Detalle &mdash; compartimento superior" data-en="Detail &mdash; top compartment">Detalle &mdash; compartimento superior</div></div>
+            </div>
+            <div class="item-details">
+                <span class="detail-tag store-tag">Zara Home</span>
+                <span class="detail-tag specs-tag">62 &times; 32 &times; 22 cm</span>
+                <span class="detail-tag condition-tag i18n" data-es="Como nuevo" data-en="Like new">Como nuevo</span>
+            </div>
+            <a href="https://wa.me/4747295778?text=Hola%2C%20me%20interesa%20el%20Mueble%20Almacenaje%20%28%2314%29" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <footer>
+            <p class="i18n" data-es="Mudanza Madrid Centro &mdash; Mayo 2026<br>Todos los art&iacute;culos comprados nuevos entre Oct&ndash;Dic 2025 &bull; Recogida en el centro de Madrid" data-en="Moving Sale Madrid Centro &mdash; May 2026<br>All items purchased new Oct&ndash;Dec 2025 &bull; Pickup in central Madrid">Mudanza Madrid Centro &mdash; Mayo 2026<br>Todos los art&iacute;culos comprados nuevos entre Oct&ndash;Dic 2025 &bull; Recogida en el centro de Madrid</p>
+            <br>
+            <a href="https://wa.me/4747295778" style="color:#25D366;text-decoration:none;font-weight:600;">WhatsApp: +47 472 95 778</a>
+        </footer>
+
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.querySelectorAll('.i18n').forEach(function(el) {
+                var text = el.getAttribute('data-' + lang);
+                if (text) el.innerHTML = text;
+            });
+            document.querySelectorAll('.lang-btn').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            var btns = document.querySelectorAll('.lang-btn');
+            if (lang === 'es') btns[0].classList.add('active');
+            else btns[1].classList.add('active');
+            document.documentElement.lang = lang;
+        }
+    </script>
+</body>
+</html>
